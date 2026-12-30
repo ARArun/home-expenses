@@ -116,18 +116,18 @@ export function StatsView({
   return (
     <div className="space-y-4">
       {/* Month selector */}
-      <div className="flex items-center justify-between rounded-2xl border border-slate-200/80 bg-white px-3 py-2.5 shadow-xs">
+      <div className="flex items-center justify-between rounded-full border border-m3-outline bg-m3-surface px-3 py-2">
         <button
           type="button"
           onClick={handlePrev}
           aria-label="Previous month"
-          className="rounded-xl p-1.5 text-slate-500 transition hover:bg-slate-100"
+          className="rounded-full p-2 text-m3-ink-muted transition hover:bg-m3-surface-low"
         >
           <ChevronLeft className="h-5 w-5" />
         </button>
         <div className="text-center">
-          <p className="text-sm font-bold text-slate-900">{formatMonthYear(year, monthIndex)}</p>
-          <p className="tabular-nums text-xs font-semibold text-emerald-600">
+          <p className="text-sm font-bold text-m3-ink">{formatMonthYear(year, monthIndex)}</p>
+          <p className="tabular-nums text-xs font-semibold text-m3-primary">
             {formatINR(monthTotal, currency)} spent
           </p>
         </div>
@@ -135,38 +135,38 @@ export function StatsView({
           type="button"
           onClick={handleNext}
           aria-label="Next month"
-          className="rounded-xl p-1.5 text-slate-500 transition hover:bg-slate-100"
+          className="rounded-full p-2 text-m3-ink-muted transition hover:bg-m3-surface-low"
         >
           <ChevronRight className="h-5 w-5" />
         </button>
       </div>
 
       {monthExpenses.length === 0 ? (
-        <div className="rounded-3xl border border-dashed border-slate-300 bg-white p-10 text-center">
-          <p className="text-sm font-semibold text-slate-700">No spending data yet</p>
-          <p className="mt-1 text-xs text-slate-400">
+        <div className="rounded-[28px] border border-dashed border-m3-outline bg-m3-surface p-10 text-center">
+          <p className="text-sm font-semibold text-m3-ink">No spending data yet</p>
+          <p className="mt-1 text-xs text-m3-ink-muted">
             Add expenses in {formatMonthYear(year, monthIndex)} to see charts and breakdowns.
           </p>
         </div>
       ) : (
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
           {/* Donut Chart + Category / Subcategory Drilldown */}
-          <div className="rounded-3xl border border-slate-200/80 bg-white p-5 shadow-xs">
+          <div className="rounded-[28px] border border-m3-outline bg-m3-surface p-5">
             <div className="mb-3 flex items-center justify-between">
               {drillCategory ? (
                 <button
                   type="button"
                   onClick={() => setDrillCatId(null)}
-                  className="inline-flex items-center gap-1.5 text-sm font-bold text-slate-900 hover:text-emerald-700"
+                  className="inline-flex items-center gap-1.5 text-sm font-bold text-m3-ink hover:text-m3-primary"
                 >
                   <ArrowLeft className="h-4 w-4" />
                   {drillCategory.name} Subcategories
                 </button>
               ) : (
-                <h3 className="text-sm font-bold text-slate-900">By Category</h3>
+                <h3 className="text-sm font-bold text-m3-ink">By Category</h3>
               )}
               {!drillCategory && (
-                <span className="text-[11px] font-medium text-slate-400">Tap to drill down</span>
+                <span className="text-[11px] font-medium text-m3-ink-subtle">Tap to drill down</span>
               )}
             </div>
 
@@ -293,8 +293,8 @@ export function StatsView({
           </div>
 
           {/* By Family Member */}
-          <div className="rounded-3xl border border-slate-200/80 bg-white p-5 shadow-xs">
-            <h3 className="mb-4 text-sm font-bold text-slate-900">By Family Member</h3>
+          <div className="rounded-[28px] border border-m3-outline bg-m3-surface p-5">
+            <h3 className="mb-4 text-sm font-bold text-m3-ink">By Family Member</h3>
             <div className="space-y-4">
               {memberBreakdown.map(({ member, amount, pct }) => (
                 <div key={member.id} className="space-y-1.5">
@@ -307,20 +307,20 @@ export function StatsView({
                     </span>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between">
-                        <span className="truncate text-sm font-semibold text-slate-900">
+                        <span className="truncate text-sm font-semibold text-m3-ink">
                           {member.display_name}
                           {member.role === 'admin' && (
-                            <span className="ml-1.5 rounded bg-emerald-50 px-1.5 py-0.5 text-[10px] font-bold uppercase text-emerald-700">
+                            <span className="ml-1.5 rounded-full bg-m3-primary-container px-2 py-0.5 text-[10px] font-bold uppercase text-m3-on-primary-container">
                               Admin
                             </span>
                           )}
                         </span>
-                        <span className="tabular-nums text-sm font-bold text-slate-900">
+                        <span className="tabular-nums text-sm font-bold text-m3-ink">
                           {formatINR(amount, currency)}
                         </span>
                       </div>
                       <div className="mt-1.5 flex items-center gap-2">
-                        <div className="h-2 flex-1 overflow-hidden rounded-full bg-slate-100">
+                        <div className="h-2 flex-1 overflow-hidden rounded-full bg-m3-surface-low">
                           <div
                             className="h-full rounded-full transition-all duration-300"
                             style={{
@@ -329,7 +329,7 @@ export function StatsView({
                             }}
                           />
                         </div>
-                        <span className="tabular-nums w-10 text-right text-[11px] font-semibold text-slate-400">
+                        <span className="tabular-nums w-10 text-right text-[11px] font-semibold text-m3-ink-subtle">
                           {pct.toFixed(0)}%
                         </span>
                       </div>

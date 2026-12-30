@@ -1,11 +1,40 @@
 @import "tailwindcss";
 
+@theme {
+  /* Material 3 Pastel — Sage & Warm Cream */
+  --color-m3-bg: #f8f7f3;
+  --color-m3-surface: #ffffff;
+  --color-m3-surface-low: #f2f0ea;
+  --color-m3-surface-high: #e9e6de;
+  --color-m3-outline: #e2dfd7;
+
+  --color-m3-primary: #4e8a74;
+  --color-m3-primary-hover: #417763;
+  --color-m3-primary-container: #d7ece3;
+  --color-m3-on-primary-container: #1a4535;
+
+  --color-m3-secondary-container: #e9e4f7;
+  --color-m3-on-secondary-container: #3b315e;
+
+  --color-m3-tertiary-container: #fbe4da;
+  --color-m3-on-tertiary-container: #693625;
+
+  --color-m3-error: #c75c6b;
+  --color-m3-error-container: #fadfe3;
+
+  --color-m3-ink: #262b29;
+  --color-m3-ink-muted: #6e7572;
+  --color-m3-ink-subtle: #989e9b;
+}
+
 @layer base {
   html,
   body,
   #root {
     min-height: 100%;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--color-m3-bg);
+    color: var(--color-m3-ink);
+    font-family: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, "Helvetica Neue", Arial, sans-serif;
     -webkit-tap-highlight-color: transparent;
   }
 }
@@ -15,7 +44,7 @@
 }
 
 .fab-safe-bottom {
-  bottom: calc(4.75rem + env(safe-area-inset-bottom));
+  bottom: calc(5.1rem + env(safe-area-inset-bottom));
 }
 
 /* Smooth numeric alignment for money values */

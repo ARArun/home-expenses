@@ -110,15 +110,15 @@ export function QuickEntryModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-slate-900/50 backdrop-blur-xs sm:items-center sm:p-4"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-m3-ink/35 backdrop-blur-xs sm:items-center sm:p-4"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="flex max-h-[92vh] w-full max-w-lg flex-col overflow-hidden rounded-t-3xl bg-white shadow-2xl sm:rounded-3xl">
+      <div className="flex max-h-[92vh] w-full max-w-lg flex-col overflow-hidden rounded-t-[28px] bg-m3-surface shadow-2xl sm:rounded-[28px]">
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-slate-100 px-5 py-3.5">
-          <h2 className="text-base font-bold text-slate-900">
+        <div className="flex items-center justify-between border-b border-m3-outline/60 px-5 py-3.5">
+          <h2 className="text-base font-bold text-m3-ink">
             {editingExpense ? 'Edit Expense' : 'Add Expense'}
           </h2>
           <div className="flex items-center gap-1">
@@ -130,7 +130,7 @@ export function QuickEntryModal({
                   onClose();
                 }}
                 aria-label="Delete expense"
-                className="rounded-full p-2 text-rose-500 transition hover:bg-rose-50"
+                className="rounded-full p-2 text-m3-error transition hover:bg-m3-error-container"
               >
                 <Trash2 className="h-4.5 w-4.5" />
               </button>
@@ -139,7 +139,7 @@ export function QuickEntryModal({
               type="button"
               onClick={onClose}
               aria-label="Close"
-              className="rounded-full p-2 text-slate-400 transition hover:bg-slate-100 hover:text-slate-600"
+              className="rounded-full p-2 text-m3-ink-muted transition hover:bg-m3-surface-low"
             >
               <X className="h-5 w-5" />
             </button>
@@ -167,12 +167,12 @@ export function QuickEntryModal({
                     setError('');
                   }}
                   placeholder="0"
-                  className="tabular-nums w-full rounded-2xl border border-slate-200 bg-slate-50 py-3.5 pl-10 pr-4 text-3xl font-bold text-slate-900 outline-none transition focus:border-emerald-500 focus:bg-white focus:ring-2 focus:ring-emerald-500/20"
+                  className="tabular-nums w-full rounded-2xl border border-m3-outline bg-m3-surface-low py-3.5 pl-10 pr-4 text-3xl font-bold text-m3-ink outline-none transition focus:border-m3-primary focus:bg-m3-surface focus:ring-2 focus:ring-m3-primary/20"
                 />
               </div>
 
-              <label className="relative flex items-center gap-2 rounded-2xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-medium text-slate-700 sm:flex-col sm:items-start sm:justify-center sm:gap-0.5">
-                <span className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-slate-400">
+              <label className="relative flex items-center gap-2 rounded-2xl border border-m3-outline bg-m3-surface-low px-3.5 py-2.5 text-sm font-medium text-m3-ink sm:flex-col sm:items-start sm:justify-center sm:gap-0.5">
+                <span className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-m3-ink-subtle">
                   <Calendar className="h-3.5 w-3.5" />
                   Date
                 </span>
@@ -180,20 +180,20 @@ export function QuickEntryModal({
                   type="date"
                   value={date}
                   onChange={(e) => setDate(e.target.value)}
-                  className="bg-transparent text-sm font-semibold text-slate-800 outline-none"
+                  className="bg-transparent text-sm font-semibold text-m3-ink outline-none"
                 />
               </label>
             </div>
 
             {error && (
-              <p className="rounded-xl bg-rose-50 px-3 py-2 text-xs font-medium text-rose-600">
+              <p className="rounded-2xl bg-m3-error-container px-3 py-2 text-xs font-medium text-m3-error">
                 {error}
               </p>
             )}
 
             {/* Category tap grid */}
             <div>
-              <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-400">
+              <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-m3-ink-subtle">
                 Category
               </p>
               <div className="grid grid-cols-4 gap-2 sm:grid-cols-5">
@@ -207,20 +207,20 @@ export function QuickEntryModal({
                       onClick={() => handleSelectCategory(cat.id)}
                       className={`flex flex-col items-center gap-1 rounded-2xl border p-2.5 text-center transition active:scale-95 ${
                         active
-                          ? 'border-slate-900 bg-slate-900 text-white shadow-sm'
-                          : 'border-slate-100 bg-slate-50 text-slate-700 hover:border-slate-200 hover:bg-slate-100'
+                          ? 'border-m3-primary bg-m3-primary-container text-m3-on-primary-container'
+                          : 'border-m3-outline/60 bg-m3-surface-low text-m3-ink hover:bg-m3-surface-high'
                       }`}
                     >
                       <span
                         className="flex h-8 w-8 items-center justify-center rounded-xl"
                         style={{
-                          backgroundColor: active ? `${cat.color}` : `${cat.color}1a`,
+                          backgroundColor: active ? `${cat.color}` : `${cat.color}24`,
                           color: active ? '#ffffff' : cat.color,
                         }}
                       >
                         <Icon className="h-4 w-4" />
                       </span>
-                      <span className="w-full truncate text-[11px] font-medium">
+                      <span className="w-full truncate text-[11px] font-semibold">
                         {cat.name}
                       </span>
                     </button>
@@ -232,17 +232,17 @@ export function QuickEntryModal({
             {/* Subcategory chips */}
             {subsForSelected.length > 0 && (
               <div>
-                <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-400">
-                  Subcategory <span className="font-normal normal-case text-slate-300">(optional)</span>
+                <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-m3-ink-subtle">
+                  Subcategory <span className="font-normal normal-case opacity-70">(optional)</span>
                 </p>
                 <div className="flex flex-wrap gap-1.5">
                   <button
                     type="button"
                     onClick={() => setSubcategoryId(null)}
-                    className={`rounded-full px-3 py-1.5 text-xs font-medium transition ${
+                    className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
                       subcategoryId === null
-                        ? 'bg-emerald-600 text-white'
-                        : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                        ? 'bg-m3-primary text-white'
+                        : 'bg-m3-surface-low text-m3-ink-muted hover:bg-m3-surface-high'
                     }`}
                   >
                     General
@@ -254,10 +254,10 @@ export function QuickEntryModal({
                         key={sub.id}
                         type="button"
                         onClick={() => setSubcategoryId(active ? null : sub.id)}
-                        className={`rounded-full px-3 py-1.5 text-xs font-medium transition ${
+                        className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
                           active
-                            ? 'bg-emerald-600 text-white'
-                            : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                            ? 'bg-m3-primary text-white'
+                            : 'bg-m3-surface-low text-m3-ink-muted hover:bg-m3-surface-high'
                         }`}
                       >
                         {sub.name}
@@ -270,7 +270,7 @@ export function QuickEntryModal({
 
             {/* Paid by chips */}
             <div>
-              <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-400">
+              <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-m3-ink-subtle">
                 Paid by
               </p>
               <div className="flex flex-wrap gap-2">
@@ -283,8 +283,8 @@ export function QuickEntryModal({
                       onClick={() => setMemberId(mem.id)}
                       className={`flex items-center gap-2 rounded-full border py-1 pl-1 pr-3 text-xs font-semibold transition ${
                         active
-                          ? 'border-slate-900 bg-slate-900 text-white'
-                          : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                          ? 'border-m3-primary bg-m3-primary-container text-m3-on-primary-container'
+                          : 'border-m3-outline bg-m3-surface text-m3-ink hover:bg-m3-surface-low'
                       }`}
                     >
                       <span
@@ -294,7 +294,7 @@ export function QuickEntryModal({
                         {getInitials(mem.display_name)}
                       </span>
                       {mem.display_name}
-                      {active && <Check className="h-3.5 w-3.5 text-emerald-400" />}
+                      {active && <Check className="h-3.5 w-3.5 text-m3-primary" />}
                     </button>
                   );
                 })}
@@ -303,24 +303,24 @@ export function QuickEntryModal({
 
             {/* Note */}
             <div>
-              <p className="mb-1.5 text-xs font-semibold uppercase tracking-wider text-slate-400">
-                Note <span className="font-normal normal-case text-slate-300">(optional)</span>
+              <p className="mb-1.5 text-xs font-semibold uppercase tracking-wider text-m3-ink-subtle">
+                Note <span className="font-normal normal-case opacity-70">(optional)</span>
               </p>
               <input
                 type="text"
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
                 placeholder="e.g., Vegetables, EB bill, petrol..."
-                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm outline-none transition focus:border-emerald-500 focus:bg-white focus:ring-2 focus:ring-emerald-500/20"
+                className="w-full rounded-2xl border border-m3-outline bg-m3-surface-low px-4 py-2.5 text-sm text-m3-ink outline-none transition focus:border-m3-primary focus:bg-m3-surface focus:ring-2 focus:ring-m3-primary/20"
               />
             </div>
           </div>
 
           {/* Footer */}
-          <div className="safe-bottom border-t border-slate-100 bg-white px-5 py-3">
+          <div className="safe-bottom border-t border-m3-outline/60 bg-m3-surface px-5 py-3">
             <button
               type="submit"
-              className="w-full rounded-2xl bg-emerald-600 py-3.5 text-sm font-bold text-white shadow-sm transition hover:bg-emerald-700 active:scale-[0.99]"
+              className="w-full rounded-full bg-m3-primary py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-m3-primary-hover active:scale-[0.99]"
             >
               {editingExpense ? 'Save Changes' : 'Save Expense'}
             </button>

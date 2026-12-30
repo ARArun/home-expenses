@@ -46,16 +46,16 @@ export const CATEGORY_ICONS: { key: string; label: string; Icon: LucideIcon }[] 
 ];
 
 export const COLOR_PALETTE = [
-  '#f97316', // orange
-  '#0ea5e9', // sky
-  '#10b981', // emerald
-  '#ef4444', // red
-  '#8b5cf6', // violet
-  '#ec4899', // pink
-  '#f59e0b', // amber
-  '#14b8a6', // teal
-  '#6366f1', // indigo
-  '#64748b', // slate
+  '#E58E6B', // pastel peach
+  '#6DA9CE', // pastel sky
+  '#67A88C', // pastel sage
+  '#DE7D8C', // pastel rose
+  '#9A8AD1', // pastel lavender
+  '#D986AC', // pastel blush
+  '#D9B15F', // pastel butter
+  '#5FA8A1', // pastel mint-teal
+  '#7D91CC', // pastel periwinkle
+  '#8C9692', // pastel eucalyptus
 ];
 
 export function getCategoryIcon(key: string): LucideIcon {

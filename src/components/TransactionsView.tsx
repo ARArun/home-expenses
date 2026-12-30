@@ -138,14 +138,14 @@ export function TransactionsView({
 
   return (
     <div className="space-y-4">
-      {/* Month switcher & summary strip */}
-      <div className="rounded-3xl bg-slate-900 p-4 text-white shadow-lg shadow-slate-900/10 sm:p-5">
+      {/* Month switcher & tonal summary hero card */}
+      <div className="rounded-[28px] bg-m3-primary-container p-5 text-m3-on-primary-container shadow-xs sm:p-6">
         <div className="flex items-center justify-between">
           <button
             type="button"
             onClick={handlePrev}
             aria-label="Previous"
-            className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/10 text-white transition hover:bg-white/20"
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-white/60 text-m3-on-primary-container transition hover:bg-white/90 active:scale-95"
           >
             <ChevronLeft className="h-5 w-5" />
           </button>
@@ -154,7 +154,7 @@ export function TransactionsView({
             <p className="text-base font-bold tracking-tight sm:text-lg">
               {viewTab === 'monthly' ? year : formatMonthYear(year, monthIndex)}
             </p>
-            <p className="text-[11px] font-medium uppercase tracking-wider text-slate-400">
+            <p className="text-[11px] font-semibold uppercase tracking-wider opacity-65">
               {viewTab === 'monthly' ? 'Year Overview' : 'Total Spent'}
             </p>
           </div>
@@ -163,17 +163,17 @@ export function TransactionsView({
             type="button"
             onClick={handleNext}
             aria-label="Next"
-            className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/10 text-white transition hover:bg-white/20"
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-white/60 text-m3-on-primary-container transition hover:bg-white/90 active:scale-95"
           >
             <ChevronRight className="h-5 w-5" />
           </button>
         </div>
 
         <div className="mt-3 text-center">
-          <p className="tabular-nums text-3xl font-extrabold tracking-tight text-emerald-400 sm:text-4xl">
+          <p className="tabular-nums text-3xl font-extrabold tracking-tight sm:text-4xl">
             {formatINR(viewTab === 'monthly' ? yearTotal : monthTotal, currency)}
           </p>
-          <p className="mt-1 text-xs text-slate-400">
+          <p className="mt-1 text-xs font-medium opacity-70">
             {viewTab === 'monthly'
               ? `${expenses.filter((e) => e.spent_at.startsWith(`${year}-`)).length} expenses in ${year}`
               : `${monthExpenses.length} expense${monthExpenses.length === 1 ? '' : 's'} in ${getMonthName(monthIndex)}`}
@@ -181,8 +181,8 @@ export function TransactionsView({
         </div>
       </div>
 
-      {/* View Tabs (Daily / Calendar / Monthly) */}
-      <div className="grid grid-cols-3 gap-1 rounded-2xl bg-slate-200/70 p-1">
+      {/* View Tabs — Material 3 Segmented Button */}
+      <div className="grid grid-cols-3 gap-1 rounded-full border border-m3-outline bg-m3-surface-low p-1">
         {(
           [
             { id: 'daily', label: 'Daily', Icon: List },
@@ -196,10 +196,10 @@ export function TransactionsView({
               key={id}
               type="button"
               onClick={() => setViewTab(id)}
-              className={`flex items-center justify-center gap-1.5 rounded-xl py-2 text-xs font-semibold transition sm:text-sm ${
+              className={`flex items-center justify-center gap-1.5 rounded-full py-2 text-xs font-semibold transition sm:text-sm ${
                 active
-                  ? 'bg-white text-slate-900 shadow-xs'
-                  : 'text-slate-500 hover:text-slate-800'
+                  ? 'bg-m3-surface text-m3-on-primary-container shadow-xs'
+                  : 'text-m3-ink-muted hover:text-m3-ink'
               }`}
             >
               <Icon className="h-4 w-4" />
@@ -213,12 +213,12 @@ export function TransactionsView({
       {viewTab === 'daily' && (
         <div className="space-y-3">
           {dailyGroups.length === 0 ? (
-            <div className="rounded-3xl border border-dashed border-slate-300 bg-white p-10 text-center">
-              <p className="text-sm font-semibold text-slate-700">
+            <div className="rounded-[28px] border border-dashed border-m3-outline bg-m3-surface p-10 text-center">
+              <p className="text-sm font-semibold text-m3-ink">
                 No expenses in {formatMonthYear(year, monthIndex)}
               </p>
-              <p className="mt-1 text-xs text-slate-400">
-                Tap the <span className="font-bold text-emerald-600">+</span> button to log your first expense in under 5 seconds.
+              <p className="mt-1 text-xs text-m3-ink-muted">
+                Tap the <span className="font-bold text-m3-primary">+</span> button to log your first expense in under 5 seconds.
               </p>
             </div>
           ) : (
@@ -227,26 +227,26 @@ export function TransactionsView({
               return (
                 <section
                   key={group.date}
-                  className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xs"
+                  className="overflow-hidden rounded-3xl border border-m3-outline bg-m3-surface"
                 >
-                  <div className="flex items-center justify-between border-b border-slate-100 bg-slate-50/80 px-4 py-2.5">
+                  <div className="flex items-center justify-between border-b border-m3-outline/60 bg-m3-surface-low/70 px-4 py-2.5">
                     <div className="flex items-center gap-2">
-                      <span className="tabular-nums text-lg font-extrabold text-slate-900">
+                      <span className="tabular-nums text-lg font-bold text-m3-ink">
                         {String(info.day).padStart(2, '0')}
                       </span>
-                      <span className="rounded-md bg-slate-200/80 px-1.5 py-0.5 text-[10px] font-bold uppercase text-slate-600">
+                      <span className="rounded-full bg-m3-secondary-container px-2 py-0.5 text-[10px] font-bold uppercase text-m3-on-secondary-container">
                         {info.dayOfWeek}
                       </span>
-                      <span className="text-xs font-medium text-slate-400">
+                      <span className="text-xs font-medium text-m3-ink-subtle">
                         {getShortMonth(info.month)} {info.year}
                       </span>
                     </div>
-                    <span className="tabular-nums text-sm font-bold text-slate-700">
+                    <span className="tabular-nums text-sm font-bold text-m3-ink">
                       {formatINR(group.total, currency)}
                     </span>
                   </div>
 
-                  <div className="divide-y divide-slate-100">
+                  <div className="divide-y divide-m3-outline/50">
                     {group.items.map((exp) => {
                       const cat = catMap.get(exp.category_id);
                       const sub = exp.subcategory_id ? subMap.get(exp.subcategory_id) : null;
@@ -258,13 +258,13 @@ export function TransactionsView({
                           key={exp.id}
                           type="button"
                           onClick={() => onEditExpense(exp)}
-                          className="flex w-full items-center gap-3 px-4 py-3 text-left transition hover:bg-slate-50 active:bg-slate-100"
+                          className="flex w-full items-center gap-3 px-4 py-3 text-left transition hover:bg-m3-surface-low/60 active:bg-m3-surface-high/60"
                         >
                           <span
-                            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
+                            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl"
                             style={{
-                              backgroundColor: `${cat?.color ?? '#64748b'}18`,
-                              color: cat?.color ?? '#64748b',
+                              backgroundColor: `${cat?.color ?? '#8C9692'}24`,
+                              color: cat?.color ?? '#6E7572',
                             }}
                           >
                             <Icon className="h-5 w-5" />
@@ -272,22 +272,22 @@ export function TransactionsView({
 
                           <div className="min-w-0 flex-1">
                             <div className="flex items-center gap-1.5">
-                              <span className="truncate text-sm font-semibold text-slate-900">
+                              <span className="truncate text-sm font-semibold text-m3-ink">
                                 {cat?.name ?? 'Other'}
                               </span>
                               {sub && (
-                                <span className="truncate text-xs text-slate-400">
+                                <span className="truncate text-xs text-m3-ink-subtle">
                                   · {sub.name}
                                 </span>
                               )}
                             </div>
-                            <div className="mt-0.5 flex items-center gap-1.5 text-xs text-slate-500">
+                            <div className="mt-0.5 flex items-center gap-1.5 text-xs text-m3-ink-muted">
                               {exp.note && (
                                 <span className="truncate">{exp.note}</span>
                               )}
-                              {exp.note && mem && <span className="text-slate-300">•</span>}
+                              {exp.note && mem && <span className="text-m3-outline">•</span>}
                               {mem && (
-                                <span className="inline-flex shrink-0 items-center gap-1 font-medium text-slate-500">
+                                <span className="inline-flex shrink-0 items-center gap-1 font-medium text-m3-ink-muted">
                                   <span
                                     className="h-2 w-2 rounded-full"
                                     style={{ backgroundColor: mem.color }}
@@ -298,7 +298,7 @@ export function TransactionsView({
                             </div>
                           </div>
 
-                          <span className="tabular-nums shrink-0 text-sm font-bold text-slate-900">
+                          <span className="tabular-nums shrink-0 text-sm font-bold text-m3-ink">
                             {formatINR(exp.amount, currency)}
                           </span>
                         </button>
@@ -315,18 +315,18 @@ export function TransactionsView({
       {/* CALENDAR VIEW */}
       {viewTab === 'calendar' && (
         <div className="space-y-4">
-          <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xs">
-            <div className="grid grid-cols-7 border-b border-slate-100 bg-slate-50 text-center text-[11px] font-bold uppercase tracking-wider text-slate-400">
+          <div className="overflow-hidden rounded-3xl border border-m3-outline bg-m3-surface">
+            <div className="grid grid-cols-7 border-b border-m3-outline/60 bg-m3-surface-low text-center text-[11px] font-bold uppercase tracking-wider text-m3-ink-subtle">
               {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((d) => (
-                <div key={d} className="py-2">
+                <div key={d} className="py-2.5">
                   {d}
                 </div>
               ))}
             </div>
-            <div className="grid grid-cols-7 gap-px bg-slate-100">
+            <div className="grid grid-cols-7 gap-px bg-m3-outline/60">
               {calendarCells.map((day, idx) => {
                 if (day === null) {
-                  return <div key={`empty-${idx}`} className="h-16 bg-slate-50/60 sm:h-20" />;
+                  return <div key={`empty-${idx}`} className="h-16 bg-m3-surface-low/50 sm:h-20" />;
                 }
                 const iso = `${year}-${String(monthIndex + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
                 const total = dayTotals.get(iso) ?? 0;
@@ -340,22 +340,22 @@ export function TransactionsView({
                     onClick={() => setSelectedDay(iso)}
                     className={`flex h-16 flex-col items-center justify-between p-1.5 text-center transition sm:h-20 sm:p-2 ${
                       isSelected
-                        ? 'bg-emerald-50 ring-2 ring-inset ring-emerald-500'
-                        : 'bg-white hover:bg-slate-50'
+                        ? 'bg-m3-primary-container/60 ring-2 ring-inset ring-m3-primary'
+                        : 'bg-m3-surface hover:bg-m3-surface-low/60'
                     }`}
                   >
                     <span
                       className={`flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold ${
                         isToday
-                          ? 'bg-slate-900 text-white'
+                          ? 'bg-m3-primary text-white'
                           : isSelected
-                          ? 'text-emerald-700'
-                          : 'text-slate-700'
+                          ? 'text-m3-on-primary-container'
+                          : 'text-m3-ink'
                       }`}
                     >
                       {day}
                     </span>
-                    <span className="tabular-nums w-full truncate text-[10px] font-bold text-rose-500 sm:text-xs">
+                    <span className="tabular-nums w-full truncate text-[10px] font-bold text-m3-error sm:text-xs">
                       {total > 0 ? formatCompactAmount(total) : ''}
                     </span>
                   </button>
@@ -366,20 +366,20 @@ export function TransactionsView({
 
           {/* Selected date details */}
           {selectedDay && (
-            <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xs">
-              <div className="flex items-center justify-between border-b border-slate-100 bg-slate-50 px-4 py-3">
+            <div className="overflow-hidden rounded-3xl border border-m3-outline bg-m3-surface">
+              <div className="flex items-center justify-between border-b border-m3-outline/60 bg-m3-surface-low px-4 py-3">
                 <div>
-                  <p className="text-sm font-bold text-slate-900">
+                  <p className="text-sm font-bold text-m3-ink">
                     {parseISODate(selectedDay).day} {getMonthName(parseISODate(selectedDay).month)} {parseISODate(selectedDay).year}
                   </p>
-                  <p className="tabular-nums text-xs font-medium text-slate-500">
+                  <p className="tabular-nums text-xs font-medium text-m3-ink-muted">
                     Total: {formatINR(dayTotals.get(selectedDay) ?? 0, currency)}
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={() => onAddForDate(selectedDay)}
-                  className="inline-flex items-center gap-1 rounded-xl bg-emerald-600 px-3 py-1.5 text-xs font-bold text-white transition hover:bg-emerald-700"
+                  className="inline-flex items-center gap-1 rounded-full bg-m3-primary px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-m3-primary-hover"
                 >
                   <Plus className="h-3.5 w-3.5" />
                   Add
@@ -387,11 +387,11 @@ export function TransactionsView({
               </div>
 
               {selectedDayExpenses.length === 0 ? (
-                <p className="px-4 py-6 text-center text-xs text-slate-400">
+                <p className="px-4 py-6 text-center text-xs text-m3-ink-subtle">
                   No expenses logged on this day.
                 </p>
               ) : (
-                <div className="divide-y divide-slate-100">
+                <div className="divide-y divide-m3-outline/50">
                   {selectedDayExpenses.map((exp) => {
                     const cat = catMap.get(exp.category_id);
                     const sub = exp.subcategory_id ? subMap.get(exp.subcategory_id) : null;
@@ -402,27 +402,27 @@ export function TransactionsView({
                         key={exp.id}
                         type="button"
                         onClick={() => onEditExpense(exp)}
-                        className="flex w-full items-center gap-3 px-4 py-3 text-left transition hover:bg-slate-50"
+                        className="flex w-full items-center gap-3 px-4 py-3 text-left transition hover:bg-m3-surface-low/60"
                       >
                         <span
-                          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl"
+                          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl"
                           style={{
-                            backgroundColor: `${cat?.color ?? '#64748b'}18`,
-                            color: cat?.color ?? '#64748b',
+                            backgroundColor: `${cat?.color ?? '#8C9692'}24`,
+                            color: cat?.color ?? '#6E7572',
                           }}
                         >
                           <Icon className="h-4.5 w-4.5" />
                         </span>
                         <div className="min-w-0 flex-1">
-                          <p className="truncate text-sm font-semibold text-slate-900">
+                          <p className="truncate text-sm font-semibold text-m3-ink">
                             {cat?.name ?? 'Other'}
-                            {sub ? <span className="font-normal text-slate-400"> · {sub.name}</span> : null}
+                            {sub ? <span className="font-normal text-m3-ink-subtle"> · {sub.name}</span> : null}
                           </p>
-                          <p className="truncate text-xs text-slate-500">
+                          <p className="truncate text-xs text-m3-ink-muted">
                             {[exp.note, mem?.display_name].filter(Boolean).join(' • ')}
                           </p>
                         </div>
-                        <span className="tabular-nums text-sm font-bold text-slate-900">
+                        <span className="tabular-nums text-sm font-bold text-m3-ink">
                           {formatINR(exp.amount, currency)}
                         </span>
                       </button>
@@ -437,8 +437,8 @@ export function TransactionsView({
 
       {/* MONTHLY VIEW */}
       {viewTab === 'monthly' && (
-        <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xs">
-          <div className="divide-y divide-slate-100">
+        <div className="overflow-hidden rounded-3xl border border-m3-outline bg-m3-surface">
+          <div className="divide-y divide-m3-outline/50">
             {monthlyTotals.map((total, idx) => {
               const pct = total > 0 ? Math.max(3, (total / maxMonthly) * 100) : 0;
               const isCurrentSelected = idx === monthIndex;
@@ -450,27 +450,27 @@ export function TransactionsView({
                     onChangeMonth(year, idx);
                     setViewTab('daily');
                   }}
-                  className={`flex w-full items-center gap-3 px-4 py-3 text-left transition hover:bg-slate-50 ${
-                    isCurrentSelected ? 'bg-emerald-50/50' : ''
+                  className={`flex w-full items-center gap-3 px-4 py-3 text-left transition hover:bg-m3-surface-low/60 ${
+                    isCurrentSelected ? 'bg-m3-primary-container/40' : ''
                   }`}
                 >
-                  <span className="w-10 shrink-0 text-xs font-bold uppercase text-slate-500">
+                  <span className="w-10 shrink-0 text-xs font-bold uppercase text-m3-ink-muted">
                     {getShortMonth(idx)}
                   </span>
                   <div className="flex-1">
-                    <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-100">
+                    <div className="h-2.5 w-full overflow-hidden rounded-full bg-m3-surface-low">
                       <div
                         className="h-full rounded-full transition-all duration-300"
                         style={{
                           width: `${pct}%`,
-                          backgroundColor: isCurrentSelected ? '#10b981' : '#334155',
+                          backgroundColor: isCurrentSelected ? '#4e8a74' : '#9a8ad1',
                         }}
                       />
                     </div>
                   </div>
                   <span
                     className={`tabular-nums w-24 shrink-0 text-right text-sm font-bold ${
-                      total > 0 ? 'text-slate-900' : 'text-slate-300'
+                      total > 0 ? 'text-m3-ink' : 'text-m3-ink-subtle'
                     }`}
                   >
                     {total > 0 ? formatINR(total, currency) : '—'}

@@ -230,14 +230,14 @@ export function SettingsView({
   return (
     <div className="space-y-4">
       {toast && (
-        <div className="fixed left-1/2 top-4 z-50 -translate-x-1/2 rounded-full bg-slate-900 px-4 py-2 text-xs font-semibold text-white shadow-lg">
+        <div className="fixed left-1/2 top-4 z-50 -translate-x-1/2 rounded-full bg-m3-ink px-4 py-2 text-xs font-semibold text-white shadow-lg">
           {toast}
         </div>
       )}
 
       {/* Household & Members Card */}
-      <section className="overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-xs">
-        <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
+      <section className="overflow-hidden rounded-[28px] border border-m3-outline bg-m3-surface">
+        <div className="flex items-center justify-between border-b border-m3-outline/60 px-5 py-4">
           <div className="min-w-0 flex-1">
             {editingHouseName ? (
               <form
@@ -258,7 +258,7 @@ export function SettingsView({
                 />
                 <button
                   type="submit"
-                  className="rounded-xl bg-slate-900 px-3 py-1.5 text-xs font-bold text-white"
+                  className="rounded-full bg-m3-primary px-3.5 py-1.5 text-xs font-semibold text-white"
                 >
                   Save
                 </button>
@@ -318,10 +318,10 @@ export function SettingsView({
                       {isSelf && <span className="ml-1 text-xs font-normal text-slate-400">(you)</span>}
                     </span>
                     <span
-                      className={`rounded-md px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide ${
+                      className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ${
                         mem.role === 'admin'
-                          ? 'bg-emerald-50 text-emerald-700'
-                          : 'bg-slate-100 text-slate-500'
+                          ? 'bg-m3-primary-container text-m3-on-primary-container'
+                          : 'bg-m3-surface-low text-m3-ink-muted'
                       }`}
                     >
                       {mem.role}
@@ -376,8 +376,8 @@ export function SettingsView({
 
         {/* Invite Form (Admin only) */}
         {isAdmin && (
-          <div className="border-t border-slate-100 bg-slate-50/70 px-5 py-4">
-            <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
+          <div className="border-t border-m3-outline/60 bg-m3-surface-low/60 px-5 py-4">
+            <p className="text-xs font-bold uppercase tracking-wider text-m3-ink-muted">
               Invite family member by email
             </p>
             <form onSubmit={handleInviteSubmit} className="mt-2 flex gap-2">
@@ -389,11 +389,11 @@ export function SettingsView({
                   setInviteFeedback(null);
                 }}
                 placeholder="name@gmail.com"
-                className="min-w-0 flex-1 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
+                className="min-w-0 flex-1 rounded-full border border-m3-outline bg-m3-surface px-4 py-2 text-sm outline-none focus:border-m3-primary focus:ring-2 focus:ring-m3-primary/20"
               />
               <button
                 type="submit"
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-slate-900 px-3.5 py-2 text-xs font-bold text-white transition hover:bg-slate-800"
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-m3-primary px-4 py-2 text-xs font-semibold text-white transition hover:bg-m3-primary-hover"
               >
                 <Mail className="h-3.5 w-3.5" />
                 Invite
@@ -483,18 +483,18 @@ export function SettingsView({
       </section>
 
       {/* Categories & Subcategories (Any household member can edit) */}
-      <section className="overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-xs">
-        <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
+      <section className="overflow-hidden rounded-[28px] border border-m3-outline bg-m3-surface">
+        <div className="flex items-center justify-between border-b border-m3-outline/60 px-5 py-4">
           <div>
-            <h3 className="text-base font-bold text-slate-900">Categories & Subcategories</h3>
-            <p className="mt-0.5 text-xs text-slate-500">
+            <h3 className="text-base font-bold text-m3-ink">Categories & Subcategories</h3>
+            <p className="mt-0.5 text-xs text-m3-ink-muted">
               Any household member can create, edit, or delete categories.
             </p>
           </div>
           <button
             type="button"
             onClick={openNewCategory}
-            className="inline-flex items-center gap-1 rounded-xl bg-emerald-600 px-3 py-2 text-xs font-bold text-white transition hover:bg-emerald-700"
+            className="inline-flex items-center gap-1 rounded-full bg-m3-primary px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-m3-primary-hover"
           >
             <Plus className="h-3.5 w-3.5" />
             New
@@ -609,17 +609,17 @@ export function SettingsView({
       </section>
 
       {/* Account & Export Card */}
-      <section className="rounded-3xl border border-slate-200/80 bg-white p-5 shadow-xs">
-        <h3 className="text-sm font-bold text-slate-900">Account & Export</h3>
-        <p className="mt-0.5 text-xs text-slate-500">
-          Signed in as <span className="font-semibold text-slate-700">{userEmail}</span> · Synced live with Supabase ({expenses.length} expenses in {household.name}, totaling{' '}
+      <section className="rounded-[28px] border border-m3-outline bg-m3-surface p-5">
+        <h3 className="text-sm font-bold text-m3-ink">Account & Export</h3>
+        <p className="mt-0.5 text-xs text-m3-ink-muted">
+          Signed in as <span className="font-semibold text-m3-ink">{userEmail}</span> · Synced live with Supabase ({expenses.length} expenses in {household.name}, totaling{' '}
           {formatINR(expenses.reduce((s, e) => s + e.amount, 0), household.currency)}).
         </p>
         <div className="mt-4 flex flex-wrap gap-2">
           <button
             type="button"
             onClick={handleExportCSV}
-            className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-700 transition hover:bg-slate-50"
+            className="inline-flex items-center gap-2 rounded-full border border-m3-outline bg-m3-surface-low px-4 py-2 text-xs font-semibold text-m3-ink transition hover:bg-m3-surface-high"
           >
             <Download className="h-4 w-4" />
             Export CSV
@@ -627,7 +627,7 @@ export function SettingsView({
           <button
             type="button"
             onClick={onSignOut}
-            className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-600 transition hover:bg-rose-50 hover:text-rose-600"
+            className="inline-flex items-center gap-2 rounded-full border border-m3-outline bg-m3-surface px-4 py-2 text-xs font-semibold text-m3-ink-muted transition hover:bg-m3-error-container hover:text-m3-error"
           >
             <LogOut className="h-4 w-4" />
             Sign out
@@ -722,7 +722,7 @@ export function SettingsView({
               <button
                 type="submit"
                 disabled={!catName.trim()}
-                className="rounded-xl bg-emerald-600 px-4 py-2 text-sm font-bold text-white transition hover:bg-emerald-700 disabled:opacity-40"
+                className="rounded-full bg-m3-primary px-5 py-2 text-sm font-semibold text-white transition hover:bg-m3-primary-hover disabled:opacity-40"
               >
                 {editingCat ? 'Save' : 'Create'}
               </button>

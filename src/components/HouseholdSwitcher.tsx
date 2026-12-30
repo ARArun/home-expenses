@@ -41,22 +41,22 @@ export function HouseholdSwitcher({ households, activeHousehold, onSelect, onCre
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className={`flex items-center gap-2 rounded-xl border border-slate-200 bg-white text-left transition hover:bg-slate-50 active:scale-[0.98] ${
-          compact ? 'px-2.5 py-1.5 text-sm' : 'w-full px-3 py-2.5'
+        className={`flex items-center gap-2 rounded-full border border-m3-outline bg-m3-surface text-left transition hover:bg-m3-surface-low active:scale-[0.98] ${
+          compact ? 'px-2.5 py-1.5 text-sm' : 'w-full px-3 py-2'
         }`}
       >
-        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-slate-900 text-emerald-400">
-          <Home className="h-4 w-4" />
+        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-m3-primary-container text-m3-on-primary-container">
+          <Home className="h-3.5 w-3.5" />
         </span>
-        <span className="min-w-0 flex-1 truncate font-semibold text-slate-900">
+        <span className="min-w-0 flex-1 truncate font-semibold text-m3-ink">
           {activeHousehold.name}
         </span>
-        <ChevronDown className={`h-4 w-4 shrink-0 text-slate-400 transition ${open ? 'rotate-180' : ''}`} />
+        <ChevronDown className={`h-4 w-4 shrink-0 text-m3-ink-subtle transition ${open ? 'rotate-180' : ''}`} />
       </button>
 
       {open && (
-        <div className="absolute left-0 z-40 mt-2 w-64 rounded-2xl border border-slate-200 bg-white p-1.5 shadow-xl shadow-slate-900/10">
-          <p className="px-2.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+        <div className="absolute left-0 z-40 mt-2 w-64 rounded-3xl border border-m3-outline bg-m3-surface p-2 shadow-xl shadow-m3-ink/10">
+          <p className="px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-m3-ink-subtle">
             Households
           </p>
           <div className="space-y-0.5">
@@ -70,27 +70,27 @@ export function HouseholdSwitcher({ households, activeHousehold, onSelect, onCre
                     onSelect(h.id);
                     setOpen(false);
                   }}
-                  className={`flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-left text-sm transition ${
+                  className={`flex w-full items-center gap-2.5 rounded-full px-3 py-2 text-left text-sm transition ${
                     isActive
-                      ? 'bg-emerald-50 font-semibold text-emerald-900'
-                      : 'text-slate-700 hover:bg-slate-50'
+                      ? 'bg-m3-primary-container font-semibold text-m3-on-primary-container'
+                      : 'text-m3-ink hover:bg-m3-surface-low'
                   }`}
                 >
                   <span className="flex-1 truncate">{h.name}</span>
-                  <span className="text-xs text-slate-400">{h.currency}</span>
-                  {isActive && <Check className="h-4 w-4 text-emerald-600" />}
+                  <span className="text-xs opacity-60">{h.currency}</span>
+                  {isActive && <Check className="h-4 w-4 text-m3-primary" />}
                 </button>
               );
             })}
           </div>
-          <div className="my-1.5 border-t border-slate-100" />
+          <div className="my-1.5 border-t border-m3-outline/70" />
           <button
             type="button"
             onClick={() => {
               setOpen(false);
               setCreating(true);
             }}
-            className="flex w-full items-center gap-2 rounded-xl px-2.5 py-2 text-sm font-medium text-emerald-700 transition hover:bg-emerald-50"
+            className="flex w-full items-center gap-2 rounded-full px-3 py-2 text-sm font-medium text-m3-primary transition hover:bg-m3-primary-container/50"
           >
             <Plus className="h-4 w-4" />
             Create new household
@@ -99,13 +99,13 @@ export function HouseholdSwitcher({ households, activeHousehold, onSelect, onCre
       )}
 
       {creating && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-xs">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-m3-ink/35 p-4 backdrop-blur-xs">
           <form
             onSubmit={handleSubmit}
-            className="w-full max-w-sm rounded-2xl bg-white p-5 shadow-2xl"
+            className="w-full max-w-sm rounded-[28px] bg-m3-surface p-6 shadow-2xl"
           >
-            <h3 className="text-lg font-bold text-slate-900">Create household</h3>
-            <p className="mt-1 text-sm text-slate-500">
+            <h3 className="text-lg font-bold text-m3-ink">Create household</h3>
+            <p className="mt-1 text-sm text-m3-ink-muted">
               You'll be added as the Admin and default categories will be set up automatically.
             </p>
             <input
@@ -114,23 +114,23 @@ export function HouseholdSwitcher({ households, activeHousehold, onSelect, onCre
               value={newName}
               onChange={(e) => setNewName(e.target.value)}
               placeholder="e.g., Family Home, Parents House"
-              className="mt-4 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
+              className="mt-4 w-full rounded-2xl border border-m3-outline bg-m3-surface-low px-4 py-2.5 text-sm text-m3-ink outline-none focus:border-m3-primary focus:bg-m3-surface focus:ring-2 focus:ring-m3-primary/20"
             />
-            <div className="mt-4 flex justify-end gap-2">
+            <div className="mt-5 flex justify-end gap-2">
               <button
                 type="button"
                 onClick={() => {
                   setCreating(false);
                   setNewName('');
                 }}
-                className="rounded-xl px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100"
+                className="rounded-full px-4 py-2 text-sm font-medium text-m3-ink-muted hover:bg-m3-surface-low"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={!newName.trim()}
-                className="rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-slate-800 disabled:opacity-40"
+                className="rounded-full bg-m3-primary px-5 py-2 text-sm font-semibold text-white transition hover:bg-m3-primary-hover disabled:opacity-40"
               >
                 Create
               </button>

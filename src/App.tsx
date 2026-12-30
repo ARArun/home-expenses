@@ -421,7 +421,7 @@ export function App() {
   // Loading & Auth gates
   if (authLoading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-slate-50 text-slate-400">
+      <div className="flex min-h-screen items-center justify-center bg-m3-bg text-m3-primary">
         <Loader2 className="h-6 w-6 animate-spin" />
       </div>
     );
@@ -433,8 +433,8 @@ export function App() {
 
   if (householdsLoading && households.length === 0) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center gap-3 bg-slate-50 text-slate-500">
-        <Loader2 className="h-6 w-6 animate-spin text-emerald-600" />
+      <div className="flex min-h-screen flex-col items-center justify-center gap-3 bg-m3-bg text-m3-ink-muted">
+        <Loader2 className="h-6 w-6 animate-spin text-m3-primary" />
         <p className="text-sm font-medium">Loading your households...</p>
       </div>
     );
@@ -458,23 +458,23 @@ export function App() {
     };
 
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-slate-50 px-4 py-10 text-slate-900">
-        <div className="w-full max-w-sm rounded-3xl border border-slate-200/80 bg-white p-7 shadow-sm">
+      <div className="flex min-h-screen flex-col items-center justify-center bg-m3-bg px-4 py-10 text-m3-ink">
+        <div className="w-full max-w-sm rounded-[28px] border border-m3-outline bg-m3-surface p-7 shadow-sm">
           <div className="text-center">
-            <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-900 text-xl font-bold text-emerald-400">
+            <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-[18px] bg-m3-primary-container text-2xl font-bold text-m3-on-primary-container">
               ₹
             </span>
-            <h1 className="mt-4 text-xl font-extrabold tracking-tight text-slate-900">
+            <h1 className="mt-4 text-xl font-bold tracking-tight text-m3-ink">
               Create your first household
             </h1>
-            <p className="mt-1.5 text-xs text-slate-500">
-              Signed in as <span className="font-semibold text-slate-700">{session.user.email}</span>.
+            <p className="mt-1.5 text-xs text-m3-ink-muted">
+              Signed in as <span className="font-semibold text-m3-ink">{session.user.email}</span>.
               You don&apos;t belong to any household yet.
             </p>
           </div>
 
           {appError && (
-            <div className="mt-4 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-700">
+            <div className="mt-4 rounded-2xl bg-m3-error-container px-3 py-2 text-xs text-m3-error">
               {appError}
             </div>
           )}
@@ -485,24 +485,24 @@ export function App() {
               value={newHouseholdName}
               onChange={(e) => setNewHouseholdName(e.target.value)}
               placeholder="e.g., Our Home"
-              className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
+              className="w-full rounded-2xl border border-m3-outline bg-m3-surface-low px-4 py-2.5 text-sm outline-none focus:border-m3-primary focus:bg-m3-surface focus:ring-2 focus:ring-m3-primary/20"
             />
             <button
               type="submit"
               disabled={!newHouseholdName.trim() || creatingFirst}
-              className="flex w-full items-center justify-center gap-2 rounded-2xl bg-emerald-600 py-2.5 text-sm font-bold text-white transition hover:bg-emerald-700 disabled:opacity-50"
+              className="flex w-full items-center justify-center gap-2 rounded-full bg-m3-primary py-2.5 text-sm font-semibold text-white transition hover:bg-m3-primary-hover disabled:opacity-50"
             >
               {creatingFirst && <Loader2 className="h-4 w-4 animate-spin" />}
               Create Household
             </button>
           </form>
 
-          <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-4 text-xs">
+          <div className="mt-5 flex items-center justify-between border-t border-m3-outline/70 pt-4 text-xs">
             <button
               type="button"
               onClick={handleCheckInvites}
               disabled={checkingInvites}
-              className="inline-flex items-center gap-1.5 font-semibold text-emerald-700 hover:text-emerald-800 disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 font-semibold text-m3-primary hover:text-m3-primary-hover disabled:opacity-50"
             >
               <RefreshCw className={`h-3.5 w-3.5 ${checkingInvites ? 'animate-spin' : ''}`} />
               Check for invites
@@ -510,7 +510,7 @@ export function App() {
             <button
               type="button"
               onClick={handleSignOut}
-              className="inline-flex items-center gap-1.5 font-semibold text-slate-500 hover:text-rose-600"
+              className="inline-flex items-center gap-1.5 font-semibold text-m3-ink-muted hover:text-m3-error"
             >
               <LogOut className="h-3.5 w-3.5" />
               Sign out
@@ -528,25 +528,25 @@ export function App() {
   ];
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 md:flex">
+    <div className="min-h-screen bg-m3-bg text-m3-ink md:flex">
       {appError && (
-        <div className="fixed left-1/2 top-4 z-50 max-w-sm -translate-x-1/2 rounded-2xl bg-rose-600 px-4 py-2.5 text-center text-xs font-semibold text-white shadow-lg">
+        <div className="fixed left-1/2 top-4 z-50 max-w-sm -translate-x-1/2 rounded-full bg-m3-error px-5 py-2.5 text-center text-xs font-semibold text-white shadow-lg">
           {appError}
         </div>
       )}
 
-      {/* Desktop Sidebar */}
-      <aside className="hidden w-64 shrink-0 flex-col border-r border-slate-200 bg-white md:sticky md:top-0 md:flex md:h-screen">
+      {/* Desktop Navigation Rail / Drawer */}
+      <aside className="hidden w-68 shrink-0 flex-col border-r border-m3-outline bg-m3-surface-low/60 md:sticky md:top-0 md:flex md:h-screen">
         <div className="px-5 pb-4 pt-6">
-          <div className="flex items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-900 text-lg font-bold text-emerald-400">
+          <div className="flex items-center gap-3">
+            <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-m3-primary-container text-lg font-bold text-m3-on-primary-container">
               ₹
             </span>
             <div>
-              <h1 className="text-base font-extrabold leading-tight tracking-tight text-slate-900">
+              <h1 className="text-base font-bold leading-tight tracking-tight text-m3-ink">
                 Home Expenses
               </h1>
-              <p className="text-[11px] font-medium text-emerald-600">Live Sync · Cloud</p>
+              <p className="text-[11px] font-medium text-m3-primary">Live Sync · Cloud</p>
             </div>
           </div>
 
@@ -568,13 +568,13 @@ export function App() {
                 key={id}
                 type="button"
                 onClick={() => setActiveTab(id)}
-                className={`flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition ${
+                className={`flex w-full items-center gap-3 rounded-full px-4 py-2.5 text-sm font-semibold transition ${
                   active
-                    ? 'bg-emerald-50 text-emerald-800'
-                    : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                    ? 'bg-m3-primary-container text-m3-on-primary-container'
+                    : 'text-m3-ink-muted hover:bg-m3-surface-high/70 hover:text-m3-ink'
                 }`}
               >
-                <Icon className={`h-5 w-5 ${active ? 'text-emerald-600' : 'text-slate-400'}`} />
+                <Icon className={`h-5 w-5 ${active ? 'text-m3-on-primary-container' : 'text-m3-ink-subtle'}`} />
                 {label}
               </button>
             );
@@ -585,7 +585,7 @@ export function App() {
           <button
             type="button"
             onClick={() => openNewExpense()}
-            className="flex w-full items-center justify-center gap-2 rounded-2xl bg-emerald-600 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-emerald-700 active:scale-[0.98]"
+            className="flex w-full items-center justify-center gap-2 rounded-2xl bg-m3-primary py-3 text-sm font-semibold text-white shadow-sm shadow-m3-primary/25 transition hover:bg-m3-primary-hover active:scale-[0.98]"
           >
             <Plus className="h-5 w-5" />
             Add Expense
@@ -596,7 +596,7 @@ export function App() {
       {/* Main Content */}
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Mobile Header */}
-        <header className="sticky top-0 z-30 flex items-center justify-between gap-3 border-b border-slate-200/80 bg-white/90 px-4 py-3 backdrop-blur-md md:hidden">
+        <header className="sticky top-0 z-30 flex items-center justify-between gap-3 border-b border-m3-outline/80 bg-m3-bg/90 px-4 py-3 backdrop-blur-md md:hidden">
           <HouseholdSwitcher
             compact
             households={households}
@@ -604,24 +604,24 @@ export function App() {
             onSelect={handleSelectHousehold}
             onCreate={handleCreateHousehold}
           />
-          <span className="shrink-0 rounded-full bg-emerald-50 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-emerald-700">
+          <span className="shrink-0 rounded-full bg-m3-primary-container px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-m3-on-primary-container">
             Live
           </span>
         </header>
 
         <main className="mx-auto w-full max-w-4xl flex-1 px-4 pb-28 pt-4 md:px-8 md:pb-10 md:pt-8">
           <div className="mb-5 hidden items-center justify-between md:flex">
-            <h2 className="text-2xl font-extrabold tracking-tight text-slate-900">
+            <h2 className="text-2xl font-bold tracking-tight text-m3-ink">
               {navItems.find((n) => n.id === activeTab)?.label}
             </h2>
-            <span className="rounded-full bg-slate-200/70 px-3 py-1 text-xs font-semibold text-slate-600">
+            <span className="rounded-full bg-m3-secondary-container px-3 py-1 text-xs font-semibold text-m3-on-secondary-container">
               {activeHousehold.name} · {members.length} member{members.length === 1 ? '' : 's'}
             </span>
           </div>
 
           {snapshotLoading ? (
-            <div className="flex items-center justify-center py-20 text-slate-400">
-              <Loader2 className="h-6 w-6 animate-spin text-emerald-600" />
+            <div className="flex items-center justify-center py-20 text-m3-primary">
+              <Loader2 className="h-6 w-6 animate-spin" />
             </div>
           ) : (
             <>
@@ -689,18 +689,18 @@ export function App() {
         </main>
       </div>
 
-      {/* Mobile Floating Action Button (+) */}
+      {/* Mobile Floating Action Button (Material 3 tonal rounded square) */}
       <button
         type="button"
         onClick={() => openNewExpense()}
         aria-label="Add expense"
-        className="fab-safe-bottom fixed right-4 z-30 flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-600 text-white shadow-lg shadow-emerald-600/30 transition hover:bg-emerald-700 active:scale-95 md:hidden"
+        className="fab-safe-bottom fixed right-4 z-30 flex h-14 w-14 items-center justify-center rounded-[18px] bg-m3-primary-container text-m3-on-primary-container shadow-lg shadow-m3-ink/10 transition hover:bg-m3-primary hover:text-white active:scale-95 md:hidden"
       >
-        <Plus className="h-7 w-7 stroke-[2.5]" />
+        <Plus className="h-7 w-7 stroke-[2.25]" />
       </button>
 
-      {/* Mobile Bottom Navigation */}
-      <nav className="safe-bottom fixed inset-x-0 bottom-0 z-30 grid grid-cols-3 border-t border-slate-200 bg-white/95 backdrop-blur-md md:hidden">
+      {/* Mobile Material 3 Navigation Bar with pill indicator */}
+      <nav className="safe-bottom fixed inset-x-0 bottom-0 z-30 grid grid-cols-3 border-t border-m3-outline bg-m3-surface-low/95 backdrop-blur-md md:hidden">
         {navItems.map(({ id, shortLabel, Icon }) => {
           const active = activeTab === id;
           return (
@@ -708,12 +708,20 @@ export function App() {
               key={id}
               type="button"
               onClick={() => setActiveTab(id)}
-              className={`flex flex-col items-center gap-0.5 py-2.5 text-[11px] font-semibold transition ${
-                active ? 'text-emerald-600' : 'text-slate-400'
-              }`}
+              className="flex flex-col items-center gap-1 py-2 text-[11px] font-semibold transition"
             >
-              <Icon className="h-5 w-5" />
-              {shortLabel}
+              <span
+                className={`flex h-7 w-14 items-center justify-center rounded-full transition ${
+                  active
+                    ? 'bg-m3-primary-container text-m3-on-primary-container'
+                    : 'text-m3-ink-muted'
+                }`}
+              >
+                <Icon className="h-4.5 w-4.5" />
+              </span>
+              <span className={active ? 'text-m3-on-primary-container' : 'text-m3-ink-muted'}>
+                {shortLabel}
+              </span>
             </button>
           );
         })}

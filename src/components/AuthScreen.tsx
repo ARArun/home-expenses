@@ -22,44 +22,44 @@ export function AuthScreen() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-slate-50 px-4 py-10 text-slate-900">
-      <div className="w-full max-w-sm rounded-3xl border border-slate-200/80 bg-white p-7 shadow-sm">
+    <div className="flex min-h-screen flex-col items-center justify-center bg-m3-bg px-4 py-10 text-m3-ink">
+      <div className="w-full max-w-sm rounded-[28px] border border-m3-outline bg-m3-surface p-7 shadow-sm shadow-m3-ink/5">
         <div className="flex flex-col items-center text-center">
-          <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-900 text-2xl font-bold text-emerald-400 shadow-sm">
+          <span className="flex h-16 w-16 items-center justify-center rounded-[20px] bg-m3-primary-container text-3xl font-bold text-m3-on-primary-container">
             ₹
           </span>
-          <h1 className="mt-4 text-2xl font-extrabold tracking-tight text-slate-900">
+          <h1 className="mt-4 text-2xl font-bold tracking-tight text-m3-ink">
             Home Expenses
           </h1>
-          <p className="mt-1.5 text-sm text-slate-500">
+          <p className="mt-1.5 text-sm text-m3-ink-muted">
             Simple shared expense tracking for your family.
           </p>
         </div>
 
-        <div className="mt-6 space-y-2.5 rounded-2xl bg-slate-50 p-4 text-xs text-slate-600">
+        <div className="mt-6 space-y-2.5 rounded-3xl bg-m3-surface-low p-4 text-xs text-m3-ink-muted">
           <div className="flex items-center gap-2.5">
-            <Users className="h-4 w-4 shrink-0 text-emerald-600" />
+            <Users className="h-4 w-4 shrink-0 text-m3-primary" />
             <span>Live sync across everyone in your household</span>
           </div>
           <div className="flex items-center gap-2.5">
-            <PieChart className="h-4 w-4 shrink-0 text-emerald-600" />
+            <PieChart className="h-4 w-4 shrink-0 text-m3-primary" />
             <span>Daily, calendar & monthly spending breakdowns</span>
           </div>
           <div className="flex items-center gap-2.5">
-            <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-600" />
+            <ShieldCheck className="h-4 w-4 shrink-0 text-m3-primary" />
             <span>Private — invite-only access with Google Sign-In</span>
           </div>
         </div>
 
         {!isSupabaseConfigured && (
-          <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-xs text-amber-800">
+          <div className="mt-4 rounded-2xl border border-amber-200 bg-m3-tertiary-container px-3.5 py-2.5 text-xs text-m3-on-tertiary-container">
             Missing <code>VITE_SUPABASE_URL</code> or <code>VITE_SUPABASE_ANON_KEY</code> in{' '}
             <code>.env.local</code>. Restart the dev server after saving them.
           </div>
         )}
 
         {error && (
-          <div className="mt-4 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-medium text-rose-700">
+          <div className="mt-4 rounded-2xl bg-m3-error-container px-3.5 py-2.5 text-xs font-medium text-m3-error">
             {error}
           </div>
         )}
@@ -68,7 +68,7 @@ export function AuthScreen() {
           type="button"
           onClick={handleGoogleSignIn}
           disabled={loading || !isSupabaseConfigured}
-          className="mt-6 flex w-full items-center justify-center gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-bold text-slate-800 shadow-xs transition hover:bg-slate-50 active:scale-[0.98] disabled:opacity-50"
+          className="mt-6 flex w-full items-center justify-center gap-3 rounded-full border border-m3-outline bg-m3-surface px-4 py-3 text-sm font-semibold text-m3-ink shadow-xs transition hover:bg-m3-surface-low active:scale-[0.98] disabled:opacity-50"
         >
           {loading ? (
             <Loader2 className="h-4.5 w-4.5 animate-spin text-slate-500" />
@@ -95,7 +95,7 @@ export function AuthScreen() {
           Continue with Google
         </button>
 
-        <p className="mt-4 text-center text-[11px] text-slate-400">
+        <p className="mt-4 text-center text-[11px] text-m3-ink-subtle">
           If you received an invite email, sign in with that exact Google account to auto-join.
         </p>
       </div>
