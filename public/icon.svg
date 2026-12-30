@@ -1,8 +1,46 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="112" fill="#0f172a"/>
-  <rect x="88" y="136" width="336" height="240" rx="40" fill="#1e293b" stroke="#10b981" stroke-width="18"/>
-  <path d="M88 212h336" stroke="#10b981" stroke-width="18"/>
-  <circle cx="348" cy="296" r="24" fill="#10b981"/>
-  <rect x="132" y="276" width="128" height="20" rx="10" fill="#94a3b8"/>
-  <rect x="132" y="314" width="84" height="16" rx="8" fill="#64748b"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <!-- Material 3 pastel sage-mint background (safe for maskable & squircle crops) -->
+  <rect width="512" height="512" rx="112" fill="#D7ECE3"/>
+  <circle cx="256" cy="272" r="190" fill="#E8F4EE"/>
+
+  <!-- Cozy chimney in warm leather tan -->
+  <rect x="316" y="140" width="36" height="72" rx="11" fill="#B4845E"/>
+
+  <!-- Perfectly symmetric warm cream house body -->
+  <path
+    d="M128 242C128 232 134 224 142 218L244 136C251 130 261 130 268 136L370 218C378 224 384 232 384 242V358C384 378 368 394 348 394H164C144 394 128 378 128 358V242Z"
+    fill="#FFFDF9"
+  />
+
+  <!-- Soft shadow directly beneath the folded wallet roof flap -->
+  <path
+    d="M128 256L256 168L384 256V268L256 180L128 268V256Z"
+    fill="#724A2D"
+    opacity="0.16"
+  />
+
+  <!-- Perfectly symmetric folded leather-brown wallet roof -->
+  <path
+    d="M102 240C94 246 93 258 100 266C107 274 119 275 127 268L256 166L385 268C393 275 405 274 412 266C419 258 418 246 410 240L272 131C263 123 249 123 240 131L102 240Z"
+    fill="#8B5E3C"
+  />
+
+  <!-- Tan stitched wallet seam along the folded roof -->
+  <path
+    d="M116 251L256 141L396 251"
+    stroke="#E7CFA9"
+    stroke-width="4"
+    stroke-linecap="round"
+    stroke-dasharray="10 10"
+    opacity="0.82"
+  />
+
+  <!-- Properly proportioned Indian Rupee symbol (₹) centered at x=256, y=298 -->
+  <g stroke="#5B3A24" stroke-width="18" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Top & middle horizontal bars -->
+    <path d="M220 240H292"/>
+    <path d="M220 272H292"/>
+    <!-- Rounded upper curve + balanced diagonal leg -->
+    <path d="M222 240H244C263 240 276 253 276 272C276 292 263 305 244 305H222L284 358"/>
+  </g>
 </svg>
