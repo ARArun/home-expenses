@@ -38,6 +38,7 @@ interface Props {
   onUpdateCategory: (id: string, name: string, icon: string, color: string) => void;
   onDeleteCategory: (id: string) => void;
   onAddSubcategory: (categoryId: string, name: string) => void;
+  onUpdateSubcategory: (id: string, name: string) => void;
   onDeleteSubcategory: (id: string) => void;
   userEmail: string;
   onSignOut: () => void;
@@ -62,6 +63,7 @@ export function SettingsView({
   onUpdateCategory,
   onDeleteCategory,
   onAddSubcategory,
+  onUpdateSubcategory,
   onDeleteSubcategory,
   userEmail,
   onSignOut,
@@ -87,6 +89,8 @@ export function SettingsView({
   const [catIcon, setCatIcon] = useState(CATEGORY_ICONS[0].key);
   const [catColor, setCatColor] = useState(COLOR_PALETTE[0]);
   const [newSubName, setNewSubName] = useState('');
+  const [editingSubId, setEditingSubId] = useState<string | null>(null);
+  const [editingSubName, setEditingSubName] = useState('');
   const [toast, setToast] = useState<string | null>(null);
 
   const showToast = (msg: string) => {
@@ -556,22 +560,76 @@ export function SettingsView({
                 {isExpanded && (
                   <div className="border-t border-slate-100 bg-slate-50/70 px-5 py-3">
                     <div className="flex flex-wrap gap-1.5">
-                      {subs.map((sub) => (
-                        <span
-                          key={sub.id}
-                          className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white py-1 pl-3 pr-1.5 text-xs font-medium text-slate-700"
-                        >
-                          {sub.name}
-                          <button
-                            type="button"
-                            onClick={() => handleDeleteSubWithWarning(sub)}
-                            aria-label={`Remove ${sub.name}`}
-                            className="rounded-full p-0.5 text-slate-400 hover:bg-rose-50 hover:text-rose-600"
+                      {subs.map((sub) =>
+                        editingSubId === sub.id ? (
+                          <form
+                            key={sub.id}
+                            onSubmit={(e) => {
+                              e.preventDefault();
+                              const trimmed = editingSubName.trim();
+                              if (!trimmed) return;
+                              onUpdateSubcategory(sub.id, trimmed);
+                              setEditingSubId(null);
+                              setEditingSubName('');
+                              showToast(`Renamed to "${trimmed}".`);
+                            }}
+                            className="inline-flex items-center gap-1 rounded-full border border-m3-primary bg-white py-0.5 pl-2.5 pr-1"
                           >
-                            <X className="h-3 w-3" />
-                          </button>
-                        </span>
-                      ))}
+                            <input
+                              type="text"
+                              autoFocus
+                              value={editingSubName}
+                              onChange={(e) => setEditingSubName(e.target.value)}
+                              aria-label="Edit subcategory name"
+                              className="w-28 bg-transparent text-xs font-medium text-m3-ink outline-none"
+                            />
+                            <button
+                              type="submit"
+                              aria-label="Save subcategory"
+                              className="rounded-full p-0.5 text-m3-primary hover:bg-m3-primary-container"
+                            >
+                              <Check className="h-3 w-3" />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setEditingSubId(null);
+                                setEditingSubName('');
+                              }}
+                              aria-label="Cancel editing subcategory"
+                              className="rounded-full p-0.5 text-m3-ink-subtle hover:bg-m3-surface-low"
+                            >
+                              <X className="h-3 w-3" />
+                            </button>
+                          </form>
+                        ) : (
+                          <span
+                            key={sub.id}
+                            className="inline-flex items-center gap-1 rounded-full border border-m3-outline bg-white py-1 pl-3 pr-1.5 text-xs font-medium text-m3-ink"
+                          >
+                            {sub.name}
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setEditingSubId(sub.id);
+                                setEditingSubName(sub.name);
+                              }}
+                              aria-label={`Edit ${sub.name}`}
+                              className="rounded-full p-0.5 text-m3-ink-subtle hover:bg-m3-primary-container/60 hover:text-m3-primary"
+                            >
+                              <Pencil className="h-3 w-3" />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleDeleteSubWithWarning(sub)}
+                              aria-label={`Remove ${sub.name}`}
+                              className="rounded-full p-0.5 text-m3-ink-subtle hover:bg-m3-error-container hover:text-m3-error"
+                            >
+                              <X className="h-3 w-3" />
+                            </button>
+                          </span>
+                        ),
+                      )}
                       {subs.length === 0 && (
                         <span className="text-xs text-slate-400">No subcategories yet.</span>
                       )}

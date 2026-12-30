@@ -150,4 +150,30 @@ describe('db layer (in-memory local DB + RLS)', () => {
     expect(after.expenses[0].amount).toBe(1200);
     expect(after.expenses[0].category_id).toBe('');
   });
+
+  it('renames a subcategory and keeps linked expenses intact', async () => {
+    const hid = await db.createHousehold('Rename Sub Home');
+    const snap = await db.fetchHouseholdSnapshot(hid);
+    const food = snap.categories.find((c) => c.name === 'Food')!;
+    const groceries = snap.subcategories.find(
+      (s) => s.category_id === food.id && s.name === 'Groceries',
+    )!;
+
+    await db.upsertExpense({
+      household_id: hid,
+      amount: 800,
+      category_id: food.id,
+      subcategory_id: groceries.id,
+      member_id: snap.members[0].id,
+      note: 'Weekly veggies',
+      spent_at: '2026-12-16',
+    });
+
+    await db.updateSubcategory(groceries.id, 'Fresh Groceries');
+
+    const after = await db.fetchHouseholdSnapshot(hid);
+    const renamed = after.subcategories.find((s) => s.id === groceries.id)!;
+    expect(renamed.name).toBe('Fresh Groceries');
+    expect(after.expenses[0].subcategory_id).toBe(groceries.id);
+  });
 });

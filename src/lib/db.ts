@@ -215,6 +215,14 @@ export async function createSubcategory(
   return data as Subcategory;
 }
 
+export async function updateSubcategory(id: string, name: string): Promise<void> {
+  const { error } = await supabase
+    .from('subcategories')
+    .update({ name: name.trim() })
+    .eq('id', id);
+  if (error) throw error;
+}
+
 export async function deleteSubcategory(id: string): Promise<void> {
   const { error } = await supabase.from('subcategories').delete().eq('id', id);
   if (error) throw error;

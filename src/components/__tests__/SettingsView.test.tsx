@@ -32,6 +32,7 @@ function renderSettings(currentMember = mockAdmin, overrides: Record<string, unk
     onUpdateCategory: vi.fn(),
     onDeleteCategory: vi.fn(),
     onAddSubcategory: vi.fn(),
+    onUpdateSubcategory: vi.fn(),
     onDeleteSubcategory: vi.fn(),
     userEmail: currentMember.email,
     onSignOut: vi.fn(),
@@ -83,5 +84,21 @@ describe('SettingsView', () => {
 
     await user.click(screen.getByRole('button', { name: 'Sign out' }));
     expect(props.onSignOut).toHaveBeenCalled();
+  });
+
+  it('allows renaming a subcategory inline', async () => {
+    const user = userEvent.setup();
+    const { props } = renderSettings(mockAdmin);
+
+    // Expand Food category
+    await user.click(screen.getByRole('button', { name: /Food/i }));
+    await user.click(screen.getByRole('button', { name: 'Edit Groceries' }));
+
+    const input = screen.getByLabelText('Edit subcategory name');
+    await user.clear(input);
+    await user.type(input, 'Fresh Produce');
+    await user.click(screen.getByRole('button', { name: 'Save subcategory' }));
+
+    expect(props.onUpdateSubcategory).toHaveBeenCalledWith('s-groc', 'Fresh Produce');
   });
 });

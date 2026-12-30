@@ -390,6 +390,17 @@ export function App() {
     }
   };
 
+  const handleUpdateSubcategory = async (id: string, name: string) => {
+    try {
+      await db.updateSubcategory(id, name);
+      setSubcategories((prev) =>
+        prev.map((s) => (s.id === id ? { ...s, name } : s)),
+      );
+    } catch (err) {
+      showError(err);
+    }
+  };
+
   const handleDeleteSubcategory = async (id: string) => {
     try {
       await db.deleteSubcategory(id);
@@ -678,6 +689,7 @@ export function App() {
                   onUpdateCategory={handleUpdateCategory}
                   onDeleteCategory={handleDeleteCategory}
                   onAddSubcategory={handleAddSubcategory}
+                  onUpdateSubcategory={handleUpdateSubcategory}
                   onDeleteSubcategory={handleDeleteSubcategory}
                   userEmail={session.user.email ?? currentMember.email}
                   onSignOut={handleSignOut}

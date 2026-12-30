@@ -188,6 +188,9 @@ export function createFakeSupabase(initialUser: FakeUser | null = null) {
         ) {
           return { data: null, error: { message: 'RLS violation: not a household member' } };
         }
+        if (table === 'subcategories' && !isMember(catHouseholdId(String(row.category_id)))) {
+          return { data: null, error: { message: 'RLS violation: not a household member' } };
+        }
         Object.assign(row, patch);
       }
       return { data: single ? targets[0] ?? null : targets, error: null };
@@ -223,6 +226,9 @@ export function createFakeSupabase(initialUser: FakeUser | null = null) {
           (table === 'categories' || table === 'expenses') &&
           !isMember(String(row.household_id))
         ) {
+          return { data: null, error: { message: 'RLS violation: not a household member' } };
+        }
+        if (table === 'subcategories' && !isMember(catHouseholdId(String(row.category_id)))) {
           return { data: null, error: { message: 'RLS violation: not a household member' } };
         }
       }
